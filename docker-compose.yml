@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  lector-codigo-barras:
+    build: .
+    ports:
+      - "8106:8106"  # Puerto para servidor Docker
+    environment:
+      # Variables de entorno para Flask
+      - FLASK_ENV=production
+      - FLASK_DEBUG=false
+      - PORT=8106
+      
+      # Variables de entorno para base de datos Intranet
+      - DB_SERVER_INTRANET=tu-servidor-intranet
+      - DB_NAME_INTRANET=tu-base-datos-intranet
+      - DB_USER_INTRANET=tu-usuario-intranet
+      - DB_PASSWORD_INTRANET=tu-password-intranet
+      
+      # Variables de entorno para base de datos Testing
+      - DB_SERVER_TESTING=tu-servidor-testing
+      - DB_NAME_TESTING=tu-base-datos-testing
+      - DB_USER_TESTING=tu-usuario-testing
+      - DB_PASSWORD_TESTING=tu-password-testing
+      - TEST_USE_WINDOWS_AUTH=False
+      - TEST_DB_LOGIN_TIMEOUT=2
+      
+      # Configuración de esquemas y tablas
+      - DB_SCHEMA=dbo
+      - DB_TABLE=IngresosPlanchas
+      - TEST_DB_SCHEMA=dbo
+      - TEST_DB_TABLE=IngresosPlanchas
+    
+    # Opcional: montar volumen para logs o datos persistentes
+    # volumes:
+    #   - ./logs:/app/logs
+    
+    # Configuración de red (opcional)
+    networks:
+      - lector-network
+    
+    # Reiniciar automáticamente si el contenedor falla
+    restart: unless-stopped
+    
+    # Configuración de recursos (opcional)
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+
+networks:
+  lector-network:
+    driver: bridge
+
+# Opcional: volúmenes para datos persistentes
+# volumes:
+#   lector-logs:
+#     driver: local

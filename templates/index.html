@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lector de Código de Barras</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Lector de Código de Barras</h1>
+        <p>Vuquest™ 3320g de Honeywell</p>
+      </header>
+
+      <main>
+        <section class="controls">
+          <button id="btnActivar">Activar lectura</button>
+          <button id="btnDesactivar" class="secondary">Desactivar lectura</button>
+        </section>
+
+        <section id="ultimo">
+          <h2>Último leído</h2>
+          <div class="last-read">
+            <span id="lastOT" title="OT"></span>
+            <span id="lastPlancha" title="Plancha"></span>
+            <span id="lastPliego" title="Pliego"></span>
+            <span id="lastLado" title="Lado"></span>
+            <span id="lastColor" title="Color"></span>
+          </div>
+        </section>
+
+        <section>
+          <h2>Últimos ingresos</h2>
+          <ul id="listaIngresos" class="list"></ul>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
